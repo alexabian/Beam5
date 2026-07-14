@@ -1,0 +1,3 @@
+import { describe, expect, it } from 'vitest';
+import { createProject, updateLayer } from './project';
+describe('project model', () => { it('creates a versioned project with a shape and pattern layer', () => { const project = createProject(); expect(project.version).toBe('1.0.0'); expect(project.scenes[0]?.layers.map(layer => layer.type)).toEqual(['shape', 'pattern']); }); it('updates an individual layer immutably', () => { const project = createProject(); const layer = project.scenes[0]?.layers[0]; if (!layer) throw new Error('Seed layer missing'); const updated = updateLayer(project, layer.id, { opacity: .4 }); expect(updated.scenes[0]?.layers[0]?.opacity).toBe(.4); expect(project.scenes[0]?.layers[0]?.opacity).toBe(1); }); });
